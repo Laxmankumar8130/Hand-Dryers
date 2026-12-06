@@ -5,7 +5,7 @@
  */
 
 // 1. Hand Dryer Products Catalog Data (Studio 3-Column Usage-Tier Showcase)
-const handDryersData = [
+const defaultHandDryersData = [
   {
     id: "hd-1800-ea",
     displayTitle: "Hand Dryer HD-1800 EA",
@@ -37,7 +37,7 @@ const handDryersData = [
     dimensions: "260 x 240 x 165 mm",
     drainTank: "Splash-Free Curved Bottom Outlet",
     sensorType: "Touch-Free Infrared Sensor (0.2s Activation)",
-    warranty: "2 Years Comprehensive Warranty",
+    warranty: "1 Year Comprehensive Warranty",
     shortDesc: "Nature Hygiene's sleek glossy white ABS automatic hand dryer with instant touchless infrared activation.",
     fullDesc: "The Nature Hygiene Hand Dryer HD-1800 EA delivers dependable, hygienic touch-free drying for corporate offices, clinics, cafes, and modern washrooms with 0-100 daily uses. Features automatic overheat cutoff and low-noise operation.",
     features: [
@@ -250,6 +250,10 @@ const handDryersData = [
     svgType: "jet-dryer"
   }
 ];
+
+const handDryersData = (typeof window.dynamicHandDryersData !== "undefined" && Array.isArray(window.dynamicHandDryersData))
+  ? window.dynamicHandDryersData
+  : defaultHandDryersData;
 
 // 2. High-Tech SVG Product Illustrations Generator
 function getProductSvg(svgType) {
@@ -494,7 +498,7 @@ function renderProducts(productsToRender) {
 
   container.innerHTML = productsToRender.map(product => `
     <div class="col-lg-4 col-md-6 product-item" data-category="${product.category}">
-      <div class="dryer-showcase-card" onclick="openProductModal('${product.id}')" role="button" tabindex="0" aria-label="View details for ${product.displayTitle}">
+      <div class="dryer-showcase-card" onclick="handleProductClick('${product.id}')" role="button" tabindex="0" aria-label="View details for ${product.displayTitle}">
         <!-- Full-bleed Studio Product Photograph -->
         <img src="${product.image}" alt="${product.displayTitle} - ${product.usageLabel}" class="dryer-card-bg">
 
@@ -508,7 +512,7 @@ function renderProducts(productsToRender) {
             <p class="dryer-card-sub">${product.usageLabel}</p>
           </div>
           <div class="dryer-card-actions">
-            <button type="button" class="dryer-action-btn" onclick="event.stopPropagation(); openProductModal('${product.id}')" title="View Technical Specifications">
+            <button type="button" class="dryer-action-btn" onclick="event.stopPropagation(); handleProductClick('${product.id}')" title="View Technical Specifications">
               <i class="bi bi-info-circle"></i> Specs
             </button>
             <button type="button" class="dryer-action-btn primary-action" onclick="event.stopPropagation(); enquireProduct('${product.id}')" title="Request Quote">
@@ -519,6 +523,14 @@ function renderProducts(productsToRender) {
       </div>
     </div>
   `).join("");
+}
+
+function handleProductClick(productId) {
+  if (window.useFullProductPage) {
+    window.location.href = "product.php?id=" + encodeURIComponent(productId);
+    return;
+  }
+  openProductModal(productId);
 }
 
 // 4. Product Modal Setup & Populate (Modern E-Commerce Studio Layout matching reference)
@@ -557,7 +569,6 @@ function openProductModal(productId) {
           <!-- Left Column: Product Gallery -->
           <div class="col-lg-5 col-md-6">
             <div class="main-image-card" id="modalMainImgCard" style="min-height: 380px; max-height: 420px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; padding: 20px;" title="Hover to zoom, click to view fullscreen">
-              <span class="gallery-badge"><i class="bi bi-tag-fill"></i> ${product.usageLabel}</span>
               <button type="button" class="gallery-fullscreen-btn" onclick="openProductLightbox(document.getElementById('modalMainProductImg').src)" title="View Fullscreen"><i class="bi bi-arrows-fullscreen"></i></button>
               <img id="modalMainProductImg" src="${galleryImgs[0]}" alt="${product.name}" style="max-height: 340px; max-width: 100%; object-fit: contain;">
               <div class="zoom-indicator-badge" id="modalZoomBadge"><i class="bi bi-search"></i> Hover to zoom</div>
@@ -592,9 +603,9 @@ function openProductModal(productId) {
                 </div>
               </div>
 
-              <!-- Short Description -->
+              <!-- Full Description -->
               <p class="text-muted mb-4" style="font-size: 0.96rem; line-height: 1.6;">
-                ${product.shortDesc}
+                ${product.fullDesc || product.shortDesc || ''}
               </p>
 
               <!-- Trust & Delivery Highlights -->
@@ -678,7 +689,7 @@ function openProductModal(productId) {
                   <tr><td class="spec-name">Sensor Technology:</td><td class="spec-val">${product.sensorType}</td></tr>
                   <tr><td class="spec-name">Dimensions (H x W x D):</td><td class="spec-val">${product.dimensions}</td></tr>
                   <tr><td class="spec-name">Drain / Drip Control:</td><td class="spec-val">${product.drainTank}</td></tr>
-                  <tr><td class="spec-name">Installation Type:</td><td class="spec-val">Wall-Mounted with Concealed Heavy-Duty Backplate</td></tr>
+                  <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Concealed Heavy-Duty Backplate"}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -898,7 +909,7 @@ function calculateSavings() {
 }
 
 // 8. Gallery Lightbox Modal Viewer
-const galleryItems = [
+const defaultGalleryItems = [
   {
     title: "Automatic Hand Dryer in Corporate Tech Park",
     category: "Corporate",
@@ -937,6 +948,10 @@ const galleryItems = [
   }
 ];
 
+const galleryItems = (typeof window.dynamicGalleryItems !== "undefined" && Array.isArray(window.dynamicGalleryItems))
+  ? window.dynamicGalleryItems
+  : defaultGalleryItems;
+
 function openGalleryModal(index) {
   const item = galleryItems[index];
   if (!item) return;
@@ -946,18 +961,27 @@ function openGalleryModal(index) {
 
   if (modalImg) modalImg.src = item.src;
   if (modalCaption) {
-    modalCaption.innerHTML = `
-      <div class="d-flex justify-content-between align-items-center">
-        <div>
-          <h5 class="mb-1 text-white">${item.title}</h5>
-          <p class="mb-0 text-light small">${item.desc}</p>
-        </div>
-        <span class="badge bg-teal px-3 py-2 text-dark font-weight-bold">${item.category}</span>
-      </div>
-    `;
+    modalCaption.innerHTML = "";
+    const wrap = document.createElement("div");
+    wrap.className = "d-flex justify-content-between align-items-center gap-3";
+    const left = document.createElement("div");
+    const h5 = document.createElement("h5");
+    h5.className = "mb-1 text-white";
+    h5.textContent = item.title;
+    const p = document.createElement("p");
+    p.className = "mb-0 text-light small";
+    p.textContent = item.desc;
+    left.appendChild(h5);
+    left.appendChild(p);
+    const badge = document.createElement("span");
+    badge.className = "badge bg-teal px-3 py-2 text-dark font-weight-bold flex-shrink-0";
+    badge.textContent = item.category;
+    wrap.appendChild(left);
+    wrap.appendChild(badge);
+    modalCaption.appendChild(wrap);
   }
 
-  const modal = new bootstrap.Modal(document.getElementById("galleryModal"));
+  const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("galleryModal"));
   modal.show();
 }
 
@@ -976,6 +1000,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Initial Product Render
   renderProducts(handDryersData);
+
+  // If redirected from full product page via ?quote=<slug>, prefill contact form
+  const quoteParam = new URLSearchParams(window.location.search).get("quote");
+  if (quoteParam) {
+    setTimeout(() => enquireProduct(quoteParam), 150);
+  }
 
   // Category Filtering
   document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -1010,7 +1040,7 @@ document.addEventListener("DOMContentLoaded", function () {
         product.name.toLowerCase().includes(query) ||
         product.model.toLowerCase().includes(query) ||
         product.usageLabel.toLowerCase().includes(query) ||
-        product.shortDesc.toLowerCase().includes(query) ||
+        (product.fullDesc || product.shortDesc || '').toLowerCase().includes(query) ||
         product.material.toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
@@ -1073,10 +1103,10 @@ document.addEventListener("DOMContentLoaded", function () {
     waButton.href = `https://wa.me/${phoneNumber}?text=${defaultMsg}`;
   }
 
-  // Enquiry Form Validation and Simulated Submission (Using jQuery/Vanilla)
+  // Enquiry Form Validation and Database Submission
   const enquiryForm = document.getElementById("enquiryForm");
   if (enquiryForm) {
-    enquiryForm.addEventListener("submit", function (e) {
+    enquiryForm.addEventListener("submit", async function (e) {
       e.preventDefault();
 
       let isValid = true;
@@ -1086,7 +1116,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const email = document.getElementById("enquiryEmail");
       const product = document.getElementById("enquiryProduct");
       const quantity = document.getElementById("enquiryQuantity");
+      const industry = document.getElementById("enquiryIndustry");
       const message = document.getElementById("enquiryMessage");
+      const errorBox = document.getElementById("enquiryServerError");
+
+      if (errorBox) {
+        errorBox.classList.add("d-none");
+        errorBox.textContent = "";
+      }
 
       // Reset feedback
       document.querySelectorAll(".is-invalid").forEach(el => el.classList.remove("is-invalid"));
@@ -1094,6 +1131,12 @@ document.addEventListener("DOMContentLoaded", function () {
       // Name validation
       if (!fullName.value.trim() || fullName.value.trim().length < 3) {
         fullName.classList.add("is-invalid");
+        isValid = false;
+      }
+
+      // Company validation
+      if (!company.value.trim()) {
+        company.classList.add("is-invalid");
         isValid = false;
       }
 
@@ -1105,7 +1148,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       // Mobile validation
-      const phoneRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
       if (!mobile.value.trim() || mobile.value.trim().length < 8) {
         mobile.classList.add("is-invalid");
         isValid = false;
@@ -1118,33 +1160,55 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       // Quantity validation
-      if (!quantity.value || parseInt(quantity.value) < 1) {
+      if (!quantity.value) {
         quantity.classList.add("is-invalid");
         isValid = false;
       }
 
       if (isValid) {
-        // Show submission success message modal
         const submitBtn = document.getElementById("enquirySubmitBtn");
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Processing...`;
         submitBtn.disabled = true;
 
-        setTimeout(() => {
-          submitBtn.innerHTML = originalText;
-          submitBtn.disabled = false;
+        try {
+          const formData = new FormData();
+          formData.append("full_name", fullName.value.trim());
+          formData.append("company", company.value.trim());
+          formData.append("mobile", mobile.value.trim());
+          formData.append("email", email.value.trim());
+          formData.append("product", product.value);
+          formData.append("quantity", quantity.value);
+          formData.append("industry", industry ? industry.value : "Corporate Office");
+          formData.append("message", message ? message.value.trim() : "");
+
+          const resp = await fetch("submit_enquiry.php", {
+            method: "POST",
+            body: formData
+          });
+          const data = await resp.json();
+
+          if (!resp.ok || !data.success) {
+            throw new Error(data.message || "Submission failed. Please try again.");
+          }
 
           // Open Success Modal
           const successModalEl = document.getElementById("enquirySuccessModal");
           const clientNameHolder = document.getElementById("successClientName");
-          if (clientNameHolder) clientNameHolder.textContent = fullName.value;
+          if (clientNameHolder) clientNameHolder.textContent = fullName.value.trim();
 
-          const modal = new bootstrap.Modal(successModalEl);
+          const modal = bootstrap.Modal.getOrCreateInstance(successModalEl);
           modal.show();
-
-          // Reset Form
           enquiryForm.reset();
-        }, 1200);
+        } catch (err) {
+          if (errorBox) {
+            errorBox.textContent = err.message || "Could not submit quotation request.";
+            errorBox.classList.remove("d-none");
+          }
+        } finally {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
       }
     });
   }
