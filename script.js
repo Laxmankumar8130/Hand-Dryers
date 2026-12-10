@@ -613,7 +613,7 @@ function openProductModal(productId) {
                 <div class="trust-badge-item">
                   <i class="bi bi-shield-check"></i>
                   <div>
-                    <strong>Warranty : 12 Months</strong>
+                    <strong>1 Year Comprehensive Warranty</strong>
                     <span>Comprehensive Coverage</span>
                   </div>
                 </div>
@@ -644,7 +644,9 @@ function openProductModal(productId) {
               <div class="payment-options-strip">
                 <span class="payment-options-label">Payment Options</span>
                 <div class="payment-options-logos">
-                  <img src="images/payment-options-logos@2x.png" alt="Payment Options: VISA, MasterCard, Paytm, Net Banking" height="25">
+                  <a href="uploads/yes-bank-details.pdf" target="_blank" rel="noopener noreferrer" title="Click to open YES Bank Details PDF" style="display: inline-block; cursor: pointer;">
+                    <img src="images/payment-options-logos@2x.png" alt="Payment Options: VISA, MasterCard, Paytm, Net Banking" height="25">
+                  </a>
                 </div>
               </div>
 
@@ -679,17 +681,22 @@ function openProductModal(productId) {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td class="spec-name">Power Supply:</td><td class="spec-val">${product.power}</td></tr>
-                  <tr><td class="spec-name">Drying Time:</td><td class="spec-val">${product.dryingTime}</td></tr>
-                  <tr><td class="spec-name">Air Velocity:</td><td class="spec-val">${product.airSpeed}</td></tr>
-                  <tr><td class="spec-name">Noise Level:</td><td class="spec-val">${product.noiseLevel}</td></tr>
-                  <tr><td class="spec-name">Body Material:</td><td class="spec-val">${product.material}</td></tr>
-                  <tr><td class="spec-name">Motor Mechanism:</td><td class="spec-val">${product.motor}</td></tr>
-                  <tr><td class="spec-name">Air Filtration:</td><td class="spec-val">${product.filtration}</td></tr>
-                  <tr><td class="spec-name">Sensor Technology:</td><td class="spec-val">${product.sensorType}</td></tr>
-                  <tr><td class="spec-name">Dimensions (H x W x D):</td><td class="spec-val">${product.dimensions}</td></tr>
-                  <tr><td class="spec-name">Drain / Drip Control:</td><td class="spec-val">${product.drainTank}</td></tr>
-                  <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Concealed Heavy-Duty Backplate"}</td></tr>
+                  <tr><td class="spec-name">Material:</td><td class="spec-val">${product.material || ''}</td></tr>
+                  <tr><td class="spec-name">Product Size:</td><td class="spec-val">${product.dimensions || ''}</td></tr>
+                  <tr><td class="spec-name">Drying Time:</td><td class="spec-val">${product.dryingTime || ''}</td></tr>
+                  <tr><td class="spec-name">Air Injection Rate:</td><td class="spec-val">${product.airSpeed || ''}</td></tr>
+                  <tr><td class="spec-name">Motor Rate (RPM):</td><td class="spec-val">${product.motor || ''}</td></tr>
+                  <tr><td class="spec-name">Rated Power:</td><td class="spec-val">${product.power || ''}</td></tr>
+                  ${product.ratedVoltage ? `<tr><td class="spec-name">Rated Voltage:</td><td class="spec-val">${product.ratedVoltage}</td></tr>` : ''}
+                  ${product.ratedFrequency ? `<tr><td class="spec-name">Rated Frequency:</td><td class="spec-val">${product.ratedFrequency}</td></tr>` : ''}
+                  ${product.ratedCurrent ? `<tr><td class="spec-name">Rated Current:</td><td class="spec-val">${product.ratedCurrent}</td></tr>` : ''}
+                  <tr><td class="spec-name">Noise Level:</td><td class="spec-val">${product.noiseLevel || ''}</td></tr>
+                  ${product.protectionClass ? `<tr><td class="spec-name">Protection Class:</td><td class="spec-val">${product.protectionClass}</td></tr>` : ''}
+                  ${product.waterproofClass ? `<tr><td class="spec-name">Water-Proof Class:</td><td class="spec-val">${product.waterproofClass}</td></tr>` : ''}
+                  ${product.filtration ? `<tr><td class="spec-name">Air Filtration:</td><td class="spec-val">${product.filtration}</td></tr>` : ''}
+                  ${product.sensorType ? `<tr><td class="spec-name">Sensor Technology:</td><td class="spec-val">${product.sensorType}</td></tr>` : ''}
+                  ${product.drainTank ? `<tr><td class="spec-name">Drain / Drip Control:</td><td class="spec-val">${product.drainTank}</td></tr>` : ''}
+                  <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Heavy-Duty Backplate"}</td></tr>
                 </tbody>
               </table>
             </div>

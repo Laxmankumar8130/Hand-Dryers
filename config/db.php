@@ -182,6 +182,11 @@ try {
         `dimensions` VARCHAR(120) DEFAULT '280 x 240 x 170 mm',
         `drain_tank` VARCHAR(180) DEFAULT 'Focused Downward Air Stream',
         `sensor_type` VARCHAR(180) DEFAULT 'Touch-Free Infrared Sensor',
+        `rated_voltage` VARCHAR(80) DEFAULT 'AC220-240V',
+        `rated_frequency` VARCHAR(80) DEFAULT '50/60HZ',
+        `rated_current` VARCHAR(80) DEFAULT '9A',
+        `protection_class` VARCHAR(80) DEFAULT 'Class 1',
+        `waterproof_class` VARCHAR(80) DEFAULT 'IPx4',
         `installation_type` VARCHAR(180) DEFAULT 'Wall-Mounted with Concealed Heavy-Duty Backplate',
         `warranty` VARCHAR(120) DEFAULT '1 Year Comprehensive Warranty',
         `short_desc` TEXT NOT NULL,
@@ -205,6 +210,20 @@ try {
     $colChkVideo = $pdo->query("SHOW COLUMNS FROM `products` LIKE 'video_url'")->fetch();
     if (!$colChkVideo) {
         $pdo->exec("ALTER TABLE `products` ADD COLUMN `video_url` VARCHAR(500) DEFAULT NULL AFTER `brochure_path`");
+    }
+
+    $extraSpecCols = [
+        'rated_voltage' => "VARCHAR(80) DEFAULT NULL AFTER `sensor_type`",
+        'rated_frequency' => "VARCHAR(80) DEFAULT NULL AFTER `rated_voltage`",
+        'rated_current' => "VARCHAR(80) DEFAULT NULL AFTER `rated_frequency`",
+        'protection_class' => "VARCHAR(80) DEFAULT NULL AFTER `rated_current`",
+        'waterproof_class' => "VARCHAR(80) DEFAULT NULL AFTER `protection_class`",
+    ];
+    foreach ($extraSpecCols as $colName => $colDef) {
+        $chkCol = $pdo->query("SHOW COLUMNS FROM `products` LIKE '{$colName}'")->fetch();
+        if (!$chkCol) {
+            $pdo->exec("ALTER TABLE `products` ADD COLUMN `{$colName}` {$colDef}");
+        }
     }
 
     $chkProducts = $pdo->query("SELECT COUNT(*) FROM `products`")->fetchColumn();

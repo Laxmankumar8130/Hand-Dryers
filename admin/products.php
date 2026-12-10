@@ -129,9 +129,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $motor = trim($_POST['motor'] ?? 'High-RPM Brushless Motor');
             $filtration = trim($_POST['filtration'] ?? 'High-Efficiency HEPA Filter');
             $dimensions = trim($_POST['dimensions'] ?? '280 x 240 x 170 mm');
-            $drainTank = trim($_POST['drain_tank'] ?? 'Focused Downward Air Stream');
-            $sensorType = trim($_POST['sensor_type'] ?? 'Touch-Free Infrared Sensor');
-            $installationType = trim($_POST['installation_type'] ?? 'Wall-Mounted with Concealed Heavy-Duty Backplate');
+            $drainTank = trim($_POST['drain_tank'] ?? '');
+            $sensorType = trim($_POST['sensor_type'] ?? '');
+            $ratedVoltage = trim($_POST['rated_voltage'] ?? '');
+            $ratedFrequency = trim($_POST['rated_frequency'] ?? '');
+            $ratedCurrent = trim($_POST['rated_current'] ?? '');
+            $protectionClass = trim($_POST['protection_class'] ?? '');
+            $waterproofClass = trim($_POST['waterproof_class'] ?? '');
+            $installationType = trim($_POST['installation_type'] ?? 'Wall-Mounted with Heavy-Duty Backplate');
             $videoUrl = trim($_POST['video_url'] ?? '');
             $fullDesc = trim($_POST['full_desc'] ?? '');
             $sortOrder = (int)($_POST['sort_order'] ?? 0);
@@ -210,14 +215,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $ins = $pdo->prepare("INSERT INTO `products` (
                         `slug`, `display_title`, `usage_label`, `usage_tier`, `name`, `model_no`, `price`, `orig_price`,
                         `image_path`, `gallery_images_json`, `drying_time`, `air_speed`, `power_supply`, `noise_level`,
-                        `material`, `motor`, `filtration`, `dimensions`, `drain_tank`, `sensor_type`, `installation_type`, `brochure_path`, `video_url`,
+                        `material`, `motor`, `filtration`, `dimensions`, `drain_tank`, `sensor_type`,
+                        `rated_voltage`, `rated_frequency`, `rated_current`, `protection_class`, `waterproof_class`,
+                        `installation_type`, `brochure_path`, `video_url`,
                         `short_desc`, `full_desc`, `features_json`, `sort_order`, `is_active`
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
                     if ($ins->execute([
                         $slug, $displayTitle, $usageLabel, $usageTier, $name, $modelNo, $price, $origPrice,
                         $imagePath, $galleryJson, $dryingTime, $airSpeed, $powerSupply, $noiseLevel,
-                        $material, $motor, $filtration, $dimensions, $drainTank, $sensorType, $installationType, $brochurePath ?: null, $videoUrl ?: null,
+                        $material, $motor, $filtration, $dimensions, $drainTank, $sensorType,
+                        $ratedVoltage ?: null, $ratedFrequency ?: null, $ratedCurrent ?: null, $protectionClass ?: null, $waterproofClass ?: null,
+                        $installationType, $brochurePath ?: null, $videoUrl ?: null,
                         $fullDesc, $fullDesc, $featuresJson, $sortOrder, $isActive
                     ])) {
                         $success = 'New Hand Dryer "' . $displayTitle . '" added to catalog!';
@@ -230,7 +239,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         `price` = ?, `orig_price` = ?, `image_path` = ?, `gallery_images_json` = ?,
                         `drying_time` = ?, `air_speed` = ?, `power_supply` = ?, `noise_level` = ?,
                         `material` = ?, `motor` = ?, `filtration` = ?, `dimensions` = ?, `drain_tank` = ?,
-                        `sensor_type` = ?, `installation_type` = ?, `brochure_path` = ?, `video_url` = ?, `short_desc` = ?, `full_desc` = ?, `features_json` = ?,
+                        `sensor_type` = ?, `rated_voltage` = ?, `rated_frequency` = ?, `rated_current` = ?,
+                        `protection_class` = ?, `waterproof_class` = ?,
+                        `installation_type` = ?, `brochure_path` = ?, `video_url` = ?, `short_desc` = ?, `full_desc` = ?, `features_json` = ?,
                         `sort_order` = ?, `is_active` = ?
                         WHERE `id` = ?");
 
@@ -239,7 +250,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $price, $origPrice, $imagePath, $galleryJson,
                         $dryingTime, $airSpeed, $powerSupply, $noiseLevel,
                         $material, $motor, $filtration, $dimensions, $drainTank,
-                        $sensorType, $installationType, $brochurePath ?: null, $videoUrl ?: null, $fullDesc, $fullDesc, $featuresJson,
+                        $sensorType, $ratedVoltage ?: null, $ratedFrequency ?: null, $ratedCurrent ?: null,
+                        $protectionClass ?: null, $waterproofClass ?: null,
+                        $installationType, $brochurePath ?: null, $videoUrl ?: null, $fullDesc, $fullDesc, $featuresJson,
                         $sortOrder, $isActive, $editId
                     ])) {
                         $success = 'Product "' . $displayTitle . '" updated successfully!';
@@ -301,6 +314,11 @@ foreach ($products as $p) {
         'dimensions' => $p['dimensions'],
         'drain_tank' => $p['drain_tank'],
         'sensor_type' => $p['sensor_type'],
+        'rated_voltage' => $p['rated_voltage'] ?? '',
+        'rated_frequency' => $p['rated_frequency'] ?? '',
+        'rated_current' => $p['rated_current'] ?? '',
+        'protection_class' => $p['protection_class'] ?? '',
+        'waterproof_class' => $p['waterproof_class'] ?? '',
         'installation_type' => $p['installation_type'] ?? 'Wall-Mounted with Concealed Heavy-Duty Backplate',
         'brochure_path' => $p['brochure_path'] ?? '',
         'video_url' => $p['video_url'] ?? '',
@@ -563,50 +581,70 @@ foreach ($products as $p) {
 
             <div class="row g-3 mb-3">
               <div class="col-md-6">
-                <label class="form-label">Power Supply</label>
-                <input type="text" name="power_supply" id="f_power_supply" class="form-control" value="1400W High-Speed">
+                <label class="form-label">Material</label>
+                <input type="text" name="material" id="f_material" class="form-control" value="Anti-bacterial ABS Plastic">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Product Size</label>
+                <input type="text" name="dimensions" id="f_dimensions" class="form-control" value="W-300 x D-220 x H-685 mm">
               </div>
               <div class="col-md-6">
                 <label class="form-label">Drying Time</label>
-                <input type="text" name="drying_time" id="f_drying_time" class="form-control" value="8 - 10 Seconds">
+                <input type="text" name="drying_time" id="f_drying_time" class="form-control" value="7-10 Seconds">
               </div>
               <div class="col-md-6">
-                <label class="form-label">Air Velocity</label>
-                <input type="text" name="air_speed" id="f_air_speed" class="form-control" value="95 m/s">
+                <label class="form-label">Air Injection Rate</label>
+                <input type="text" name="air_speed" id="f_air_speed" class="form-control" value="90 m/s +- 5%">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Motor Rate (RPM)</label>
+                <input type="text" name="motor" id="f_motor" class="form-control" value="20000">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Rated Power</label>
+                <input type="text" name="power_supply" id="f_power_supply" class="form-control" value="1100-2000W">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Rated Voltage</label>
+                <input type="text" name="rated_voltage" id="f_rated_voltage" class="form-control" value="AC220-240V">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Rated Frequency</label>
+                <input type="text" name="rated_frequency" id="f_rated_frequency" class="form-control" value="50/60HZ">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Rated Current</label>
+                <input type="text" name="rated_current" id="f_rated_current" class="form-control" value="9A">
               </div>
               <div class="col-md-6">
                 <label class="form-label">Noise Level</label>
-                <input type="text" name="noise_level" id="f_noise_level" class="form-control" value="68 dB">
+                <input type="text" name="noise_level" id="f_noise_level" class="form-control" value="72db">
               </div>
               <div class="col-md-6">
-                <label class="form-label">Body Material</label>
-                <input type="text" name="material" id="f_material" class="form-control" value="AISI 304 Stainless Steel">
+                <label class="form-label">Protection Class</label>
+                <input type="text" name="protection_class" id="f_protection_class" class="form-control" value="Class 1">
               </div>
               <div class="col-md-6">
-                <label class="form-label">Motor Mechanism</label>
-                <input type="text" name="motor" id="f_motor" class="form-control" value="High-RPM Centrifugal Motor">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Air Filtration</label>
-                <input type="text" name="filtration" id="f_filtration" class="form-control" value="High-Efficiency HEPA Filter">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Sensor Technology</label>
-                <input type="text" name="sensor_type" id="f_sensor_type" class="form-control" value="Touch-Free Infrared Sensor">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Dimensions</label>
-                <input type="text" name="dimensions" id="f_dimensions" class="form-control" value="280 x 240 x 170 mm">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Drain / Drip Control</label>
-                <input type="text" name="drain_tank" id="f_drain_tank" class="form-control" value="Focused Downward Air Stream">
+                <label class="form-label">Water-Proof Class</label>
+                <input type="text" name="waterproof_class" id="f_waterproof_class" class="form-control" value="IPx4">
               </div>
               <div class="col-md-6">
                 <label class="form-label">Installation Type:</label>
-                <input type="text" name="installation_type" id="f_installation_type" class="form-control" value="Wall-Mounted with Concealed Heavy-Duty Backplate">
+                <input type="text" name="installation_type" id="f_installation_type" class="form-control" value="Wall-Mounted with Heavy-Duty Backplate">
               </div>
-              <div class="col-md-6 d-flex align-items-end pb-2">
+              <div class="col-md-6">
+                <label class="form-label">Air Filtration (Optional)</label>
+                <input type="text" name="filtration" id="f_filtration" class="form-control" value="">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Sensor Technology (Optional)</label>
+                <input type="text" name="sensor_type" id="f_sensor_type" class="form-control" value="">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Drain / Drip Control (Optional)</label>
+                <input type="text" name="drain_tank" id="f_drain_tank" class="form-control" value="">
+              </div>
+              <div class="col-md-12 d-flex align-items-end pt-1">
                 <div class="form-check form-switch">
                   <input class="form-check-input" type="checkbox" name="is_active" id="f_is_active" checked>
                   <label class="form-check-label fw-semibold" for="f_is_active">Visible on Website</label>
@@ -695,17 +733,22 @@ foreach ($products as $p) {
     document.getElementById('f_img_preview').src = '../images/Hand%20Dryer%20HD-1800%20EA.png';
     document.getElementById('f_features_text').value = '';
     document.getElementById('f_gallery_urls').value = '';
-    document.getElementById('f_power_supply').value = '1400W High-Speed';
-    document.getElementById('f_drying_time').value = '8 - 10 Seconds';
-    document.getElementById('f_air_speed').value = '95 m/s';
-    document.getElementById('f_noise_level').value = '68 dB';
-    document.getElementById('f_material').value = 'AISI 304 Stainless Steel';
-    document.getElementById('f_motor').value = 'High-RPM Centrifugal Motor';
-    document.getElementById('f_filtration').value = 'High-Efficiency HEPA Filter';
-    document.getElementById('f_sensor_type').value = 'Touch-Free Infrared Sensor';
-    document.getElementById('f_dimensions').value = '280 x 240 x 170 mm';
-    document.getElementById('f_drain_tank').value = 'Focused Downward Air Stream';
-    document.getElementById('f_installation_type').value = 'Wall-Mounted with Concealed Heavy-Duty Backplate';
+    document.getElementById('f_power_supply').value = '1100-2000W';
+    document.getElementById('f_drying_time').value = '7-10 Seconds';
+    document.getElementById('f_air_speed').value = '90 m/s +- 5%';
+    document.getElementById('f_noise_level').value = '72db';
+    document.getElementById('f_material').value = 'Anti-bacterial ABS Plastic';
+    document.getElementById('f_motor').value = '20000';
+    document.getElementById('f_filtration').value = '';
+    document.getElementById('f_sensor_type').value = '';
+    document.getElementById('f_dimensions').value = 'W-300 x D-220 x H-685 mm';
+    document.getElementById('f_drain_tank').value = '';
+    document.getElementById('f_rated_voltage').value = 'AC220-240V';
+    document.getElementById('f_rated_frequency').value = '50/60HZ';
+    document.getElementById('f_rated_current').value = '9A';
+    document.getElementById('f_protection_class').value = 'Class 1';
+    document.getElementById('f_waterproof_class').value = 'IPx4';
+    document.getElementById('f_installation_type').value = 'Wall-Mounted with Heavy-Duty Backplate';
     document.getElementById('f_existing_brochure_url').value = '';
     document.getElementById('f_brochure_file').value = '';
     document.getElementById('f_video_url').value = '';
@@ -746,10 +789,15 @@ foreach ($products as $p) {
       document.getElementById('f_material').value = p.material;
       document.getElementById('f_motor').value = p.motor;
       document.getElementById('f_filtration').value = p.filtration;
-      document.getElementById('f_sensor_type').value = p.sensor_type;
-      document.getElementById('f_dimensions').value = p.dimensions;
-      document.getElementById('f_drain_tank').value = p.drain_tank;
-      document.getElementById('f_installation_type').value = p.installation_type || 'Wall-Mounted with Concealed Heavy-Duty Backplate';
+      document.getElementById('f_sensor_type').value = p.sensor_type || '';
+      document.getElementById('f_dimensions').value = p.dimensions || '';
+      document.getElementById('f_drain_tank').value = p.drain_tank || '';
+      document.getElementById('f_rated_voltage').value = p.rated_voltage || '';
+      document.getElementById('f_rated_frequency').value = p.rated_frequency || '';
+      document.getElementById('f_rated_current').value = p.rated_current || '';
+      document.getElementById('f_protection_class').value = p.protection_class || '';
+      document.getElementById('f_waterproof_class').value = p.waterproof_class || '';
+      document.getElementById('f_installation_type').value = p.installation_type || 'Wall-Mounted with Heavy-Duty Backplate';
       document.getElementById('f_existing_brochure_url').value = p.brochure_path || '';
       document.getElementById('f_brochure_file').value = '';
       document.getElementById('f_video_url').value = p.video_url || '';

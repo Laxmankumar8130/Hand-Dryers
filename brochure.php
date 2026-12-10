@@ -135,17 +135,30 @@ $modelCode = trim(str_replace('Model:', '', $product['model_no']));
       <table class="table spec-table border rounded">
         <tbody>
           <tr><td>Model Number</td><td><?= htmlspecialchars($modelCode) ?></td></tr>
-          <tr><td>Power Supply</td><td><?= htmlspecialchars($product['power_supply']) ?></td></tr>
-          <tr><td>Drying Time</td><td><?= htmlspecialchars($product['drying_time']) ?></td></tr>
-          <tr><td>Air Velocity</td><td><?= htmlspecialchars($product['air_speed']) ?></td></tr>
-          <tr><td>Noise Level</td><td><?= htmlspecialchars($product['noise_level']) ?></td></tr>
-          <tr><td>Body Material</td><td><?= htmlspecialchars($product['material']) ?></td></tr>
-          <tr><td>Motor Mechanism</td><td><?= htmlspecialchars($product['motor']) ?></td></tr>
-          <tr><td>Air Filtration</td><td><?= htmlspecialchars($product['filtration']) ?></td></tr>
-          <tr><td>Sensor Technology</td><td><?= htmlspecialchars($product['sensor_type']) ?></td></tr>
-          <tr><td>Dimensions (H x W x D)</td><td><?= htmlspecialchars($product['dimensions']) ?></td></tr>
-          <tr><td>Drain / Drip Control</td><td><?= htmlspecialchars($product['drain_tank']) ?></td></tr>
-          <tr><td>Installation Type</td><td><?= htmlspecialchars($product['installation_type'] ?: 'Wall-Mounted with Concealed Heavy-Duty Backplate') ?></td></tr>
+          <?php
+            $brochureSpecs = [
+              'Material' => $product['material'] ?? '',
+              'Product Size' => $product['dimensions'] ?? '',
+              'Drying Time' => $product['drying_time'] ?? '',
+              'Air Injection Rate' => $product['air_speed'] ?? '',
+              'Motor Rate (RPM)' => $product['motor'] ?? '',
+              'Rated Power' => $product['power_supply'] ?? '',
+              'Rated Voltage' => $product['rated_voltage'] ?? '',
+              'Rated Frequency' => $product['rated_frequency'] ?? '',
+              'Rated Current' => $product['rated_current'] ?? '',
+              'Noise Level' => $product['noise_level'] ?? '',
+              'Protection Class' => $product['protection_class'] ?? '',
+              'Water-Proof Class' => $product['waterproof_class'] ?? '',
+              'Air Filtration' => $product['filtration'] ?? '',
+              'Sensor Technology' => $product['sensor_type'] ?? '',
+              'Drain / Drip Control' => $product['drain_tank'] ?? '',
+              'Installation Type' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
+            ];
+            foreach ($brochureSpecs as $bLabel => $bVal):
+              if (trim((string)$bVal) === '') continue;
+          ?>
+            <tr><td><?= htmlspecialchars($bLabel) ?></td><td><?= htmlspecialchars($bVal) ?></td></tr>
+          <?php endforeach; ?>
         </tbody>
       </table>
     </div>

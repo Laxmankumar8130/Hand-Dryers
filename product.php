@@ -297,7 +297,7 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
               <div class="trust-badge-item">
                 <i class="bi bi-shield-check"></i>
                 <div>
-                  <strong><?= htmlspecialchars($product['warranty'] ?: 'Warranty : 12 Months') ?></strong>
+                  <strong>1 Year Comprehensive Warranty</strong>
                   <span>Comprehensive Coverage</span>
                 </div>
               </div>
@@ -328,7 +328,9 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
             <div class="payment-options-strip">
               <span class="payment-options-label">Payment Options</span>
               <div class="payment-options-logos">
-                <img src="images/payment-options-logos@2x.png" alt="Payment Options: VISA, MasterCard, Paytm, Net Banking" height="25">
+                <a href="uploads/yes-bank-details.pdf" target="_blank" rel="noopener noreferrer" title="Click to open YES Bank Details PDF" style="display: inline-block; cursor: pointer;">
+                  <img src="images/payment-options-logos@2x.png" alt="Payment Options: VISA, MasterCard, Paytm, Net Banking" height="25">
+                </a>
               </div>
             </div>
 
@@ -387,17 +389,30 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
                 </tr>
               </thead>
               <tbody>
-                <tr><td class="spec-name">Power Supply:</td><td class="spec-val"><?= htmlspecialchars($product['power_supply']) ?></td></tr>
-                <tr><td class="spec-name">Drying Time:</td><td class="spec-val"><?= htmlspecialchars($product['drying_time']) ?></td></tr>
-                <tr><td class="spec-name">Air Velocity:</td><td class="spec-val"><?= htmlspecialchars($product['air_speed']) ?></td></tr>
-                <tr><td class="spec-name">Noise Level:</td><td class="spec-val"><?= htmlspecialchars($product['noise_level']) ?></td></tr>
-                <tr><td class="spec-name">Body Material:</td><td class="spec-val"><?= htmlspecialchars($product['material']) ?></td></tr>
-                <tr><td class="spec-name">Motor Mechanism:</td><td class="spec-val"><?= htmlspecialchars($product['motor']) ?></td></tr>
-                <tr><td class="spec-name">Air Filtration:</td><td class="spec-val"><?= htmlspecialchars($product['filtration']) ?></td></tr>
-                <tr><td class="spec-name">Sensor Technology:</td><td class="spec-val"><?= htmlspecialchars($product['sensor_type']) ?></td></tr>
-                <tr><td class="spec-name">Dimensions (H x W x D):</td><td class="spec-val"><?= htmlspecialchars($product['dimensions']) ?></td></tr>
-                <tr><td class="spec-name">Drain / Drip Control:</td><td class="spec-val"><?= htmlspecialchars($product['drain_tank']) ?></td></tr>
-                <tr><td class="spec-name">Installation Type:</td><td class="spec-val"><?= htmlspecialchars($product['installation_type'] ?: 'Wall-Mounted with Concealed Heavy-Duty Backplate') ?></td></tr>
+                <?php
+                  $specRows = [
+                    'Material:' => $product['material'] ?? '',
+                    'Product Size:' => $product['dimensions'] ?? '',
+                    'Drying Time:' => $product['drying_time'] ?? '',
+                    'Air Injection Rate:' => $product['air_speed'] ?? '',
+                    'Motor Rate (RPM):' => $product['motor'] ?? '',
+                    'Rated Power:' => $product['power_supply'] ?? '',
+                    'Rated Voltage:' => $product['rated_voltage'] ?? '',
+                    'Rated Frequency:' => $product['rated_frequency'] ?? '',
+                    'Rated Current:' => $product['rated_current'] ?? '',
+                    'Noise Level:' => $product['noise_level'] ?? '',
+                    'Protection Class:' => $product['protection_class'] ?? '',
+                    'Water-Proof Class:' => $product['waterproof_class'] ?? '',
+                    'Air Filtration:' => $product['filtration'] ?? '',
+                    'Sensor Technology:' => $product['sensor_type'] ?? '',
+                    'Drain / Drip Control:' => $product['drain_tank'] ?? '',
+                    'Installation Type:' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
+                  ];
+                  foreach ($specRows as $sLabel => $sVal):
+                    if (trim((string)$sVal) === '') continue;
+                ?>
+                  <tr><td class="spec-name"><?= htmlspecialchars($sLabel) ?></td><td class="spec-val"><?= htmlspecialchars($sVal) ?></td></tr>
+                <?php endforeach; ?>
               </tbody>
             </table>
           </div>
