@@ -712,8 +712,9 @@ a {
 
 .about-main-img {
   width: 100%;
-  height: 450px;
-  object-fit: cover;
+  height: auto;
+  display: block;
+  object-fit: contain;
   transition: transform var(--transition-smooth);
 }
 
@@ -1489,7 +1490,8 @@ a {
   border-radius: var(--radius-md);
   overflow: hidden;
   position: relative;
-  height: 250px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
 }
@@ -1497,7 +1499,9 @@ a {
 .gallery-item img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
+  object-position: center;
   transition: transform var(--transition-smooth);
 }
 
