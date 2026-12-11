@@ -136,24 +136,38 @@ $modelCode = trim(str_replace('Model:', '', $product['model_no']));
         <tbody>
           <tr><td>Model Number</td><td><?= htmlspecialchars($modelCode) ?></td></tr>
           <?php
-            $brochureSpecs = [
-              'Material' => $product['material'] ?? '',
-              'Product Size' => $product['dimensions'] ?? '',
-              'Drying Time' => $product['drying_time'] ?? '',
-              'Air Injection Rate' => $product['air_speed'] ?? '',
-              'Motor Rate (RPM)' => $product['motor'] ?? '',
-              'Rated Power' => $product['power_supply'] ?? '',
-              'Rated Voltage' => $product['rated_voltage'] ?? '',
-              'Rated Frequency' => $product['rated_frequency'] ?? '',
-              'Rated Current' => $product['rated_current'] ?? '',
-              'Noise Level' => $product['noise_level'] ?? '',
-              'Protection Class' => $product['protection_class'] ?? '',
-              'Water-Proof Class' => $product['waterproof_class'] ?? '',
-              'Air Filtration' => $product['filtration'] ?? '',
-              'Sensor Technology' => $product['sensor_type'] ?? '',
-              'Drain / Drip Control' => $product['drain_tank'] ?? '',
-              'Installation Type' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
-            ];
+            if (($product['slug'] ?? '') === 'hd-sl150') {
+              $brochureSpecs = [
+                'Body' => $product['material'] ?? '',
+                'Product Size' => $product['dimensions'] ?? '',
+                'Input Voltage' => $product['rated_voltage'] ?? '',
+                'Drying Time' => $product['drying_time'] ?? '',
+                'Sensor Range' => $product['sensor_type'] ?? '',
+                'Noise Level' => $product['noise_level'] ?? '',
+                'Motor' => $product['motor'] ?? '',
+                'Protection Level' => $product['waterproof_class'] ?? '',
+                'Installation Type' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
+              ];
+            } else {
+              $brochureSpecs = [
+                'Material' => $product['material'] ?? '',
+                'Product Size' => $product['dimensions'] ?? '',
+                'Drying Time' => $product['drying_time'] ?? '',
+                'Air Injection Rate' => $product['air_speed'] ?? '',
+                'Motor Rate (RPM)' => $product['motor'] ?? '',
+                'Rated Power' => $product['power_supply'] ?? '',
+                'Rated Voltage' => $product['rated_voltage'] ?? '',
+                'Rated Frequency' => $product['rated_frequency'] ?? '',
+                'Rated Current' => $product['rated_current'] ?? '',
+                'Noise Level' => $product['noise_level'] ?? '',
+                'Protection Class' => $product['protection_class'] ?? '',
+                'Water-Proof Class' => $product['waterproof_class'] ?? '',
+                'Air Filtration' => $product['filtration'] ?? '',
+                'Sensor Technology' => $product['sensor_type'] ?? '',
+                'Drain / Drip Control' => $product['drain_tank'] ?? '',
+                'Installation Type' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
+              ];
+            }
             foreach ($brochureSpecs as $bLabel => $bVal):
               if (trim((string)$bVal) === '') continue;
           ?>

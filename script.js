@@ -188,16 +188,19 @@ const defaultHandDryersData = [
     ],
     badge: "0-100 usage per day",
     badgeClass: "badge-tag-blue",
-    dryingTime: "10 - 12 Seconds",
-    airSpeed: "82 m/s",
-    power: "850W Low-Load",
-    noiseLevel: "67 dB",
-    material: "One-Piece Drawn Satin Stainless Steel",
-    motor: "Flat-Form Brushless Turbine",
-    filtration: "Certified HEPA H13 Filter",
-    dimensions: "290 x 270 x 98 mm (ADA Compliant)",
-    drainTank: "Direct Evaporation Venting",
-    sensorType: "Wide-Angle Infrared Sensor",
+    dryingTime: "30 to 40 Seconds",
+    airSpeed: "",
+    power: "",
+    noiseLevel: "60dB",
+    material: "Available in Stainless Steel Finish",
+    motor: "Brush Motor, 2300RPM",
+    filtration: "",
+    dimensions: "L-215mm, W-265mm, D-135mm",
+    drainTank: "",
+    sensorType: "5-15CM",
+    ratedVoltage: "220V/50Hz",
+    waterproofClass: "IPX1",
+    installationType: "Wall-Mounted with Heavy-Duty Backplate",
     warranty: "3 Years Warranty",
     shortDesc: "Ultra-compact low-profile hand dryer projecting under 4 inches from the wall for full ADA accessibility.",
     fullDesc: "Designed for narrow corridors and accessible commercial washrooms, the Ultra-Slim ADA Series (HD-SL150) projects just 98mm from the wall without needing recessed wall cutting.",
@@ -681,22 +684,34 @@ function openProductModal(productId) {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td class="spec-name">Material:</td><td class="spec-val">${product.material || ''}</td></tr>
-                  <tr><td class="spec-name">Product Size:</td><td class="spec-val">${product.dimensions || ''}</td></tr>
-                  <tr><td class="spec-name">Drying Time:</td><td class="spec-val">${product.dryingTime || ''}</td></tr>
-                  <tr><td class="spec-name">Air Injection Rate:</td><td class="spec-val">${product.airSpeed || ''}</td></tr>
-                  <tr><td class="spec-name">Motor Rate (RPM):</td><td class="spec-val">${product.motor || ''}</td></tr>
-                  <tr><td class="spec-name">Rated Power:</td><td class="spec-val">${product.power || ''}</td></tr>
-                  ${product.ratedVoltage ? `<tr><td class="spec-name">Rated Voltage:</td><td class="spec-val">${product.ratedVoltage}</td></tr>` : ''}
-                  ${product.ratedFrequency ? `<tr><td class="spec-name">Rated Frequency:</td><td class="spec-val">${product.ratedFrequency}</td></tr>` : ''}
-                  ${product.ratedCurrent ? `<tr><td class="spec-name">Rated Current:</td><td class="spec-val">${product.ratedCurrent}</td></tr>` : ''}
-                  <tr><td class="spec-name">Noise Level:</td><td class="spec-val">${product.noiseLevel || ''}</td></tr>
-                  ${product.protectionClass ? `<tr><td class="spec-name">Protection Class:</td><td class="spec-val">${product.protectionClass}</td></tr>` : ''}
-                  ${product.waterproofClass ? `<tr><td class="spec-name">Water-Proof Class:</td><td class="spec-val">${product.waterproofClass}</td></tr>` : ''}
-                  ${product.filtration ? `<tr><td class="spec-name">Air Filtration:</td><td class="spec-val">${product.filtration}</td></tr>` : ''}
-                  ${product.sensorType ? `<tr><td class="spec-name">Sensor Technology:</td><td class="spec-val">${product.sensorType}</td></tr>` : ''}
-                  ${product.drainTank ? `<tr><td class="spec-name">Drain / Drip Control:</td><td class="spec-val">${product.drainTank}</td></tr>` : ''}
-                  <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Heavy-Duty Backplate"}</td></tr>
+                  ${product.id === 'hd-sl150' ? `
+                    ${product.material ? `<tr><td class="spec-name">Body:</td><td class="spec-val">${product.material}</td></tr>` : ''}
+                    ${product.dimensions ? `<tr><td class="spec-name">Product Size:</td><td class="spec-val">${product.dimensions}</td></tr>` : ''}
+                    ${product.ratedVoltage ? `<tr><td class="spec-name">Input Voltage:</td><td class="spec-val">${product.ratedVoltage}</td></tr>` : ''}
+                    ${product.dryingTime ? `<tr><td class="spec-name">Drying Time:</td><td class="spec-val">${product.dryingTime}</td></tr>` : ''}
+                    ${product.sensorType ? `<tr><td class="spec-name">Sensor Range:</td><td class="spec-val">${product.sensorType}</td></tr>` : ''}
+                    ${product.noiseLevel ? `<tr><td class="spec-name">Noise Level:</td><td class="spec-val">${product.noiseLevel}</td></tr>` : ''}
+                    ${product.motor ? `<tr><td class="spec-name">Motor:</td><td class="spec-val">${product.motor}</td></tr>` : ''}
+                    ${product.waterproofClass ? `<tr><td class="spec-name">Protection Level:</td><td class="spec-val">${product.waterproofClass}</td></tr>` : ''}
+                    <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Heavy-Duty Backplate"}</td></tr>
+                  ` : `
+                    ${product.material ? `<tr><td class="spec-name">Material:</td><td class="spec-val">${product.material}</td></tr>` : ''}
+                    ${product.dimensions ? `<tr><td class="spec-name">Product Size:</td><td class="spec-val">${product.dimensions}</td></tr>` : ''}
+                    ${product.dryingTime ? `<tr><td class="spec-name">Drying Time:</td><td class="spec-val">${product.dryingTime}</td></tr>` : ''}
+                    ${product.airSpeed ? `<tr><td class="spec-name">Air Injection Rate:</td><td class="spec-val">${product.airSpeed}</td></tr>` : ''}
+                    ${product.motor ? `<tr><td class="spec-name">Motor Rate (RPM):</td><td class="spec-val">${product.motor}</td></tr>` : ''}
+                    ${product.power ? `<tr><td class="spec-name">Rated Power:</td><td class="spec-val">${product.power}</td></tr>` : ''}
+                    ${product.ratedVoltage ? `<tr><td class="spec-name">Rated Voltage:</td><td class="spec-val">${product.ratedVoltage}</td></tr>` : ''}
+                    ${product.ratedFrequency ? `<tr><td class="spec-name">Rated Frequency:</td><td class="spec-val">${product.ratedFrequency}</td></tr>` : ''}
+                    ${product.ratedCurrent ? `<tr><td class="spec-name">Rated Current:</td><td class="spec-val">${product.ratedCurrent}</td></tr>` : ''}
+                    ${product.noiseLevel ? `<tr><td class="spec-name">Noise Level:</td><td class="spec-val">${product.noiseLevel}</td></tr>` : ''}
+                    ${product.protectionClass ? `<tr><td class="spec-name">Protection Class:</td><td class="spec-val">${product.protectionClass}</td></tr>` : ''}
+                    ${product.waterproofClass ? `<tr><td class="spec-name">Water-Proof Class:</td><td class="spec-val">${product.waterproofClass}</td></tr>` : ''}
+                    ${product.filtration ? `<tr><td class="spec-name">Air Filtration:</td><td class="spec-val">${product.filtration}</td></tr>` : ''}
+                    ${product.sensorType ? `<tr><td class="spec-name">Sensor Technology:</td><td class="spec-val">${product.sensorType}</td></tr>` : ''}
+                    ${product.drainTank ? `<tr><td class="spec-name">Drain / Drip Control:</td><td class="spec-val">${product.drainTank}</td></tr>` : ''}
+                    <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Heavy-Duty Backplate"}</td></tr>
+                  `}
                 </tbody>
               </table>
             </div>
