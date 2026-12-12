@@ -187,6 +187,7 @@ try {
         `rated_current` VARCHAR(80) DEFAULT '9A',
         `protection_class` VARCHAR(80) DEFAULT 'Class 1',
         `waterproof_class` VARCHAR(80) DEFAULT 'IPx4',
+        `auto_cut_off` VARCHAR(80) DEFAULT NULL,
         `installation_type` VARCHAR(180) DEFAULT 'Wall-Mounted with Concealed Heavy-Duty Backplate',
         `warranty` VARCHAR(120) DEFAULT '1 Year Comprehensive Warranty',
         `short_desc` TEXT NOT NULL,
@@ -218,6 +219,7 @@ try {
         'rated_current' => "VARCHAR(80) DEFAULT NULL AFTER `rated_frequency`",
         'protection_class' => "VARCHAR(80) DEFAULT NULL AFTER `rated_current`",
         'waterproof_class' => "VARCHAR(80) DEFAULT NULL AFTER `protection_class`",
+        'auto_cut_off' => "VARCHAR(80) DEFAULT NULL AFTER `waterproof_class`",
     ];
     foreach ($extraSpecCols as $colName => $colDef) {
         $chkCol = $pdo->query("SHOW COLUMNS FROM `products` LIKE '{$colName}'")->fetch();

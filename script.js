@@ -108,16 +108,20 @@ const defaultHandDryersData = [
     ],
     badge: "Above 500 usage per day",
     badgeClass: "badge-tag-orange",
-    dryingTime: "8 - 10 Seconds",
-    airSpeed: "105 m/s",
-    power: "1800W Heavy-Duty Thermal",
-    noiseLevel: "68 dB",
-    material: "Heavy-Duty Mirror-Polished AISI 304 Stainless Steel / Chrome",
-    motor: "Heavy-Duty Continuous-Duty Industrial Motor",
-    filtration: "Dual Hygiene Air Filtration",
-    dimensions: "280 x 270 x 210 mm",
-    drainTank: "Focused High-Speed Downward Air Stream",
-    sensorType: "Touch-Free Optical Infrared Beam",
+    dryingTime: "12 Second",
+    airSpeed: "12 M/S",
+    power: "2300 W",
+    noiseLevel: "",
+    material: "Stainless Steel 304 Grade",
+    motor: "12000 RPM",
+    filtration: "",
+    dimensions: "",
+    drainTank: "",
+    sensorType: "",
+    ratedVoltage: "220V AC",
+    ratedFrequency: "50 / 60 Hz",
+    autoCutOff: "60 Second",
+    installationType: "Wall-Mounted with Heavy-Duty Backplate",
     warranty: "5 Years Industrial Warranty",
     shortDesc: "Heavy-duty commercial hand dryer engineered for high-traffic facilities, factories, airports, and corporate hubs exceeding 500 daily uses.",
     fullDesc: "Industrial Grade (HD-IG500) is built with a heavy-duty, tamper-resistant polished stainless steel / chrome housing designed to endure rigorous 24/7 commercial traffic exceeding 500 uses per day. Features high-velocity touch-free drying and heavy-duty motor reliability.",
@@ -693,6 +697,16 @@ function openProductModal(productId) {
                     ${product.noiseLevel ? `<tr><td class="spec-name">Noise Level:</td><td class="spec-val">${product.noiseLevel}</td></tr>` : ''}
                     ${product.motor ? `<tr><td class="spec-name">Motor:</td><td class="spec-val">${product.motor}</td></tr>` : ''}
                     ${product.waterproofClass ? `<tr><td class="spec-name">Protection Level:</td><td class="spec-val">${product.waterproofClass}</td></tr>` : ''}
+                    <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Heavy-Duty Backplate"}</td></tr>
+                  ` : product.id === 'hd-ig500' ? `
+                    ${product.ratedVoltage ? `<tr><td class="spec-name">Rated Voltage:</td><td class="spec-val">${product.ratedVoltage}</td></tr>` : ''}
+                    ${product.ratedFrequency ? `<tr><td class="spec-name">Rated Frequency:</td><td class="spec-val">${product.ratedFrequency}</td></tr>` : ''}
+                    ${product.airSpeed ? `<tr><td class="spec-name">Air Speed:</td><td class="spec-val">${product.airSpeed}</td></tr>` : ''}
+                    ${product.autoCutOff ? `<tr><td class="spec-name">Auto Cut Off:</td><td class="spec-val">${product.autoCutOff}</td></tr>` : ''}
+                    ${product.dryingTime ? `<tr><td class="spec-name">Drying Time:</td><td class="spec-val">${product.dryingTime}</td></tr>` : ''}
+                    ${product.power ? `<tr><td class="spec-name">Power Variable:</td><td class="spec-val">${product.power}</td></tr>` : ''}
+                    ${product.material ? `<tr><td class="spec-name">Material:</td><td class="spec-val">${product.material}</td></tr>` : ''}
+                    ${product.motor ? `<tr><td class="spec-name">Motor Speed:</td><td class="spec-val">${product.motor}</td></tr>` : ''}
                     <tr><td class="spec-name">Installation Type:</td><td class="spec-val">${product.installationType || "Wall-Mounted with Heavy-Duty Backplate"}</td></tr>
                   ` : `
                     ${product.material ? `<tr><td class="spec-name">Material:</td><td class="spec-val">${product.material}</td></tr>` : ''}

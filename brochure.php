@@ -148,6 +148,18 @@ $modelCode = trim(str_replace('Model:', '', $product['model_no']));
                 'Protection Level' => $product['waterproof_class'] ?? '',
                 'Installation Type' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
               ];
+            } elseif (($product['slug'] ?? '') === 'hd-ig500') {
+              $brochureSpecs = [
+                'Rated Voltage' => $product['rated_voltage'] ?? '',
+                'Rated Frequency' => $product['rated_frequency'] ?? '',
+                'Air Speed' => $product['air_speed'] ?? '',
+                'Auto Cut Off' => $product['auto_cut_off'] ?? '',
+                'Drying Time' => $product['drying_time'] ?? '',
+                'Power Variable' => $product['power_supply'] ?? '',
+                'Material' => $product['material'] ?? '',
+                'Motor Speed' => $product['motor'] ?? '',
+                'Installation Type' => !empty($product['installation_type']) ? $product['installation_type'] : 'Wall-Mounted with Heavy-Duty Backplate',
+              ];
             } else {
               $brochureSpecs = [
                 'Material' => $product['material'] ?? '',
@@ -162,6 +174,7 @@ $modelCode = trim(str_replace('Model:', '', $product['model_no']));
                 'Noise Level' => $product['noise_level'] ?? '',
                 'Protection Class' => $product['protection_class'] ?? '',
                 'Water-Proof Class' => $product['waterproof_class'] ?? '',
+                'Auto Cut Off' => $product['auto_cut_off'] ?? '',
                 'Air Filtration' => $product['filtration'] ?? '',
                 'Sensor Technology' => $product['sensor_type'] ?? '',
                 'Drain / Drip Control' => $product['drain_tank'] ?? '',

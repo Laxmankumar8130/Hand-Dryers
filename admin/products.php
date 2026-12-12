@@ -136,6 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ratedCurrent = trim($_POST['rated_current'] ?? '');
             $protectionClass = trim($_POST['protection_class'] ?? '');
             $waterproofClass = trim($_POST['waterproof_class'] ?? '');
+            $autoCutOff = trim($_POST['auto_cut_off'] ?? '');
             $installationType = trim($_POST['installation_type'] ?? 'Wall-Mounted with Heavy-Duty Backplate');
             $videoUrl = trim($_POST['video_url'] ?? '');
             $fullDesc = trim($_POST['full_desc'] ?? '');
@@ -216,16 +217,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         `slug`, `display_title`, `usage_label`, `usage_tier`, `name`, `model_no`, `price`, `orig_price`,
                         `image_path`, `gallery_images_json`, `drying_time`, `air_speed`, `power_supply`, `noise_level`,
                         `material`, `motor`, `filtration`, `dimensions`, `drain_tank`, `sensor_type`,
-                        `rated_voltage`, `rated_frequency`, `rated_current`, `protection_class`, `waterproof_class`,
+                        `rated_voltage`, `rated_frequency`, `rated_current`, `protection_class`, `waterproof_class`, `auto_cut_off`,
                         `installation_type`, `brochure_path`, `video_url`,
                         `short_desc`, `full_desc`, `features_json`, `sort_order`, `is_active`
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
                     if ($ins->execute([
                         $slug, $displayTitle, $usageLabel, $usageTier, $name, $modelNo, $price, $origPrice,
                         $imagePath, $galleryJson, $dryingTime, $airSpeed, $powerSupply, $noiseLevel,
                         $material, $motor, $filtration, $dimensions, $drainTank, $sensorType,
-                        $ratedVoltage ?: null, $ratedFrequency ?: null, $ratedCurrent ?: null, $protectionClass ?: null, $waterproofClass ?: null,
+                        $ratedVoltage ?: null, $ratedFrequency ?: null, $ratedCurrent ?: null, $protectionClass ?: null, $waterproofClass ?: null, $autoCutOff ?: null,
                         $installationType, $brochurePath ?: null, $videoUrl ?: null,
                         $fullDesc, $fullDesc, $featuresJson, $sortOrder, $isActive
                     ])) {
@@ -240,7 +241,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         `drying_time` = ?, `air_speed` = ?, `power_supply` = ?, `noise_level` = ?,
                         `material` = ?, `motor` = ?, `filtration` = ?, `dimensions` = ?, `drain_tank` = ?,
                         `sensor_type` = ?, `rated_voltage` = ?, `rated_frequency` = ?, `rated_current` = ?,
-                        `protection_class` = ?, `waterproof_class` = ?,
+                        `protection_class` = ?, `waterproof_class` = ?, `auto_cut_off` = ?,
                         `installation_type` = ?, `brochure_path` = ?, `video_url` = ?, `short_desc` = ?, `full_desc` = ?, `features_json` = ?,
                         `sort_order` = ?, `is_active` = ?
                         WHERE `id` = ?");
@@ -251,7 +252,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $dryingTime, $airSpeed, $powerSupply, $noiseLevel,
                         $material, $motor, $filtration, $dimensions, $drainTank,
                         $sensorType, $ratedVoltage ?: null, $ratedFrequency ?: null, $ratedCurrent ?: null,
-                        $protectionClass ?: null, $waterproofClass ?: null,
+                        $protectionClass ?: null, $waterproofClass ?: null, $autoCutOff ?: null,
                         $installationType, $brochurePath ?: null, $videoUrl ?: null, $fullDesc, $fullDesc, $featuresJson,
                         $sortOrder, $isActive, $editId
                     ])) {
@@ -319,6 +320,7 @@ foreach ($products as $p) {
         'rated_current' => $p['rated_current'] ?? '',
         'protection_class' => $p['protection_class'] ?? '',
         'waterproof_class' => $p['waterproof_class'] ?? '',
+        'auto_cut_off' => $p['auto_cut_off'] ?? '',
         'installation_type' => $p['installation_type'] ?? 'Wall-Mounted with Concealed Heavy-Duty Backplate',
         'brochure_path' => $p['brochure_path'] ?? '',
         'video_url' => $p['video_url'] ?? '',
@@ -629,6 +631,10 @@ foreach ($products as $p) {
                 <input type="text" name="waterproof_class" id="f_waterproof_class" class="form-control" value="IPx4">
               </div>
               <div class="col-md-6">
+                <label class="form-label">Auto Cut Off (Optional)</label>
+                <input type="text" name="auto_cut_off" id="f_auto_cut_off" class="form-control" value="">
+              </div>
+              <div class="col-md-6">
                 <label class="form-label">Installation Type:</label>
                 <input type="text" name="installation_type" id="f_installation_type" class="form-control" value="Wall-Mounted with Heavy-Duty Backplate">
               </div>
@@ -748,6 +754,7 @@ foreach ($products as $p) {
     document.getElementById('f_rated_current').value = '9A';
     document.getElementById('f_protection_class').value = 'Class 1';
     document.getElementById('f_waterproof_class').value = 'IPx4';
+    document.getElementById('f_auto_cut_off').value = '';
     document.getElementById('f_installation_type').value = 'Wall-Mounted with Heavy-Duty Backplate';
     document.getElementById('f_existing_brochure_url').value = '';
     document.getElementById('f_brochure_file').value = '';
@@ -797,6 +804,7 @@ foreach ($products as $p) {
       document.getElementById('f_rated_current').value = p.rated_current || '';
       document.getElementById('f_protection_class').value = p.protection_class || '';
       document.getElementById('f_waterproof_class').value = p.waterproof_class || '';
+      document.getElementById('f_auto_cut_off').value = p.auto_cut_off || '';
       document.getElementById('f_installation_type').value = p.installation_type || 'Wall-Mounted with Heavy-Duty Backplate';
       document.getElementById('f_existing_brochure_url').value = p.brochure_path || '';
       document.getElementById('f_brochure_file').value = '';

@@ -212,6 +212,7 @@ if (isset($pdo) && $pdo) {
                     'ratedCurrent' => $p['rated_current'] ?? '',
                     'protectionClass' => $p['protection_class'] ?? '',
                     'waterproofClass' => $p['waterproof_class'] ?? '',
+                    'autoCutOff' => $p['auto_cut_off'] ?? '',
                     'installationType' => $p['installation_type'] ?? 'Wall-Mounted with Concealed Heavy-Duty Backplate',
                     'warranty' => $p['warranty'],
                     'shortDesc' => $p['short_desc'],
