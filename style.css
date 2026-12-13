@@ -307,6 +307,23 @@ a {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  padding: 4px 10px 4px 4px;
+  border-radius: 8px;
+}
+
+.navbar-brand-logo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  animation: brandLogoShine 3.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .site-brand-logo {
@@ -329,6 +346,21 @@ a {
   padding: 10px 16px;
   border-radius: 10px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-logo-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  animation: brandLogoShine 3.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .footer-brand-logo {
@@ -337,6 +369,15 @@ a {
   max-width: 215px;
   object-fit: contain;
   display: block;
+}
+
+@keyframes brandLogoShine {
+  0%, 40% {
+    left: -60%;
+  }
+  100% {
+    left: 135%;
+  }
 }
 
 @media (max-width: 575px) {

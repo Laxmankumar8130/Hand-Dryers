@@ -138,7 +138,7 @@ $isBrochureImage = $hasUploadedBrochure && in_array($brochureExt, ['jpg', 'jpeg'
         <h2 class="fw-bold mb-1"><?= htmlspecialchars($product['name']) ?></h2>
         <div class="opacity-75 small">Model No: <?= htmlspecialchars($modelCode) ?> &bull; Technical Product Datasheet</div>
       </div>
-      <img src="images/Logo.png" alt="Nature Hygiene" class="sheet-logo">
+      <img src="images/Logo.png?v=3" alt="Nature Hygiene" class="sheet-logo">
     </div>
 
     <div class="sheet-body">

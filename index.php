@@ -321,7 +321,7 @@ if (isset($pdo) && $pdo) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="product.css">
 </head>
 
@@ -350,7 +350,7 @@ if (isset($pdo) && $pdo) {
   <nav id="navbarMain" class="navbar navbar-expand-lg main-navbar sticky-top">
     <div class="container">
       <a class="navbar-brand-logo" href="#home">
-        <img src="images/Logo.png" alt="Nature Hygiene" class="site-brand-logo">
+        <img src="images/Logo.png?v=3" alt="Nature Hygiene" class="site-brand-logo">
       </a>
 
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
@@ -859,7 +859,7 @@ if (isset($pdo) && $pdo) {
         <!-- Col 1: About & Logo -->
         <div class="col-lg-4 col-md-6">
           <a href="#home" class="footer-logo-badge mb-3">
-            <img src="<?= htmlspecialchars($footerSection['logo_path']) ?>" alt="Nature Hygiene" class="footer-brand-logo">
+            <img src="<?= htmlspecialchars($footerSection['logo_path']) ?>?v=3" alt="Nature Hygiene" class="footer-brand-logo">
           </a>
           <p class="footer-desc mb-4">
             <?= nl2br(htmlspecialchars($footerSection['description'])) ?>

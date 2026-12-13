@@ -143,7 +143,7 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="product.css?v=2">
 </head>
 <body>
@@ -171,7 +171,7 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
   <nav id="navbarMain" class="navbar navbar-expand-lg main-navbar sticky-top">
     <div class="container">
       <a class="navbar-brand-logo" href="index.php#home">
-        <img src="images/Logo.png" alt="Nature Hygiene" class="site-brand-logo">
+        <img src="images/Logo.png?v=3" alt="Nature Hygiene" class="site-brand-logo">
       </a>
 
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
@@ -555,7 +555,7 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
       <div class="row g-5">
         <div class="col-lg-4 col-md-6">
           <a href="index.php#home" class="footer-logo-badge mb-3">
-            <img src="<?= htmlspecialchars($footerSection['logo_path']) ?>" alt="Nature Hygiene" class="footer-brand-logo">
+            <img src="<?= htmlspecialchars($footerSection['logo_path']) ?>?v=3" alt="Nature Hygiene" class="footer-brand-logo">
           </a>
           <p class="footer-desc mb-4"><?= nl2br(htmlspecialchars($footerSection['description'])) ?></p>
           <div class="d-flex flex-wrap gap-2 text-white">
