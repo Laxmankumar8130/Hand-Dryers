@@ -27,7 +27,7 @@ if (!$footerSec) {
         '© 2026 Nature Hygiene & Entrance Automations, All Rights Reserved.',
         'https://naturehygieneindia.co.in/',
         'Privacy Policy', 'Privacy Policy: All customer and quotation request information is strictly confidential.',
-        'Warranty Terms', 'Terms: Standard commercial manufacturer warranty applies to all purchased hand dryer units.'
+        'Terms & Conditions', 'Terms: Standard commercial manufacturer warranty applies to all purchased hand dryer units.'
     ]);
     $footerSec = $pdo->query("SELECT * FROM `footer_section` LIMIT 1")->fetch();
 }
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $copyrightLink = trim($_POST['copyright_link'] ?? '');
             $privacyLabel = trim($_POST['privacy_label'] ?? 'Privacy Policy');
             $privacyText = trim($_POST['privacy_text'] ?? '');
-            $termsLabel = trim($_POST['terms_label'] ?? 'Warranty Terms');
+            $termsLabel = trim($_POST['terms_label'] ?? 'Terms & Conditions');
             $termsText = trim($_POST['terms_text'] ?? '');
 
             if (empty($error) && (empty($description) || empty($phone) || empty($email) || empty($copyrightText))) {
@@ -257,8 +257,8 @@ foreach ($links as $l) {
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label small">Legal Link 1 Label &amp; Popup</label>
-              <input type="text" name="privacy_label" class="form-control form-control-sm mb-1" value="<?= htmlspecialchars($footerSec['privacy_label']) ?>" required>
-              <input type="text" name="privacy_text" class="form-control form-control-sm" value="<?= htmlspecialchars($footerSec['privacy_text']) ?>" required>
+              <input type="text" name="privacy_label" class="form-control form-control-sm mb-2" value="<?= htmlspecialchars($footerSec['privacy_label']) ?>" required>
+              <textarea name="privacy_text" class="form-control form-control-sm" rows="6" required><?= htmlspecialchars($footerSec['privacy_text']) ?></textarea>
             </div>
             <div class="col-md-6">
               <label class="form-label small">Legal Link 2 Label &amp; Popup</label>

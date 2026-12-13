@@ -126,8 +126,8 @@ $footerSection = [
     'copyright_text' => '© 2026 Nature Hygiene & Entrance Automations, All Rights Reserved.',
     'copyright_link' => 'https://naturehygieneindia.co.in/',
     'privacy_label' => 'Privacy Policy',
-    'privacy_text' => 'Privacy Policy: All customer and quotation request information is strictly confidential.',
-    'terms_label' => 'Warranty Terms',
+    'privacy_text' => "Privacy Policy: All customer and quotation request information is strictly confidential.\n\nGrievance Officer and Contact Us -\n\nIn accordance with applicable laws and regulations, the details of our Grievance Officer are provided below:\n\nGrievance Officer: Laxman Kumar\nCompany Name: Nature Hygiene & Entrance Automations\nEmail: sales@naturehygieneindia.com\nPhone: +91-8130817304\n\nComplaint Resolution Timeline: We acknowledge all complaints within 48 hours of receipt and make every effort to resolve them within 30 days from the date of receiving the complaint.\n\nIf you have any questions, concerns, or complaints regarding this Privacy Policy or the handling of your personal information, please contact us using the details mentioned above.\n\nWe are committed to addressing your concerns promptly and ensuring a transparent and secure experience.",
+    'terms_label' => 'Terms & Conditions',
     'terms_text' => 'Terms: Standard commercial manufacturer warranty applies to all purchased hand dryer units.',
 ];
 $footerNavLinks = [
@@ -923,12 +923,10 @@ if (isset($pdo) && $pdo) {
             class="text-decoration-none" title="Visit Nature Hygiene Official Website">
             <?= htmlspecialchars($footerSection['copyright_text']) ?>
           </a>
-          &nbsp;|&nbsp;
-          <a href="admin/login.php" class="text-secondary text-decoration-none" target="_blank" style="font-size: 0.8rem;"><i class="bi bi-shield-lock-fill"></i> Admin Panel</a>
         </p>
         <div class="d-flex gap-3 mt-2 mt-md-0">
           <a href="#privacy" class="text-decoration-none" style="color: #94a3b8;"
-            onclick="alert(<?= htmlspecialchars(json_encode($footerSection['privacy_text'], JSON_UNESCAPED_UNICODE)) ?>)"><?= htmlspecialchars($footerSection['privacy_label']) ?></a>
+            data-bs-toggle="modal" data-bs-target="#privacyPolicyModal"><?= htmlspecialchars($footerSection['privacy_label']) ?></a>
           <span style="color: #94a3b8;">|</span>
           <a href="#terms" class="text-decoration-none" style="color: #94a3b8;"
             onclick="alert(<?= htmlspecialchars(json_encode($footerSection['terms_text'], JSON_UNESCAPED_UNICODE)) ?>)"><?= htmlspecialchars($footerSection['terms_label']) ?></a>
@@ -936,6 +934,27 @@ if (isset($pdo) && $pdo) {
       </div>
     </div>
   </footer>
+
+  <!-- Privacy Policy & Grievance Officer Modal -->
+  <div class="modal fade" id="privacyPolicyModal" tabindex="-1" aria-labelledby="privacyPolicyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 14px; overflow: hidden;">
+        <div class="modal-header border-bottom px-4 py-3" style="background: #0b1d33; color: #ffffff;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-lock-fill text-info fs-5"></i>
+            <h5 class="modal-title fw-bold mb-0" id="privacyPolicyModalLabel"><?= htmlspecialchars($footerSection['privacy_label']) ?></h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-dark" style="line-height: 1.7; font-size: 0.95rem;">
+          <?= nl2br(htmlspecialchars($footerSection['privacy_text'])) ?>
+        </div>
+        <div class="modal-footer bg-light border-top px-4 py-2">
+          <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Product Details Dynamic Modal (E-Commerce Studio Format) -->
   <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">

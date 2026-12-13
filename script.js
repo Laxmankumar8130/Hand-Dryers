@@ -651,7 +651,7 @@ function openProductModal(productId) {
               <div class="payment-options-strip">
                 <span class="payment-options-label">Payment Options</span>
                 <div class="payment-options-logos">
-                  <a href="uploads/yes-bank-details.pdf" target="_blank" rel="noopener noreferrer" title="Click to open YES Bank Details PDF" style="display: inline-block; cursor: pointer;">
+                  <a href="bank-details.php" target="_blank" rel="noopener noreferrer" title="Click to view YES Bank Details PDF" style="display: inline-block; cursor: pointer;">
                     <img src="images/payment-options-logos@2x.png" alt="Payment Options: VISA, MasterCard, Paytm, Net Banking" height="25">
                   </a>
                 </div>

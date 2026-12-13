@@ -56,6 +56,9 @@ if (!$product) {
 $features = json_decode($product['features_json'] ?: '[]', true);
 if (!is_array($features)) $features = [];
 $modelCode = trim(str_replace('Model:', '', $product['model_no']));
+$hasUploadedBrochure = !empty($product['brochure_path']);
+$brochureExt = $hasUploadedBrochure ? strtolower(pathinfo($product['brochure_path'], PATHINFO_EXTENSION)) : '';
+$isBrochureImage = $hasUploadedBrochure && in_array($brochureExt, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -92,12 +95,42 @@ $modelCode = trim(str_replace('Model:', '', $product['model_no']));
     <a href="product.php?id=<?= urlencode($product['slug']) ?>" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
       <i class="bi bi-arrow-left me-1"></i> Back to Product
     </a>
-    <button type="button" onclick="window.print()" class="btn btn-success btn-sm rounded-pill px-4 fw-bold">
-      <i class="bi bi-file-earmark-pdf-fill me-1"></i> Save / Print Brochure PDF
-    </button>
+    <?php if ($hasUploadedBrochure): ?>
+      <a href="<?= htmlspecialchars($product['brochure_path']) ?>" download class="btn btn-success btn-sm rounded-pill px-4 fw-bold">
+        <i class="bi bi-download me-1"></i> Download Brochure PDF
+      </a>
+    <?php else: ?>
+      <button type="button" onclick="window.print()" class="btn btn-success btn-sm rounded-pill px-4 fw-bold">
+        <i class="bi bi-file-earmark-pdf-fill me-1"></i> Save / Print Brochure PDF
+      </button>
+    <?php endif; ?>
   </div>
   <?php endif; ?>
 
+  <?php if ($hasUploadedBrochure && $isBrochureImage): ?>
+    <div class="container pb-5 text-center" style="max-width: 820px;">
+      <img src="<?= htmlspecialchars($product['brochure_path']) ?>" alt="<?= htmlspecialchars($product['name']) ?> Brochure" class="img-fluid rounded shadow">
+    </div>
+  <?php elseif ($hasUploadedBrochure): ?>
+    <div class="container pb-5" style="max-width: 820px;">
+      <div id="brochurePdfPageReader" data-pdf-url="<?= htmlspecialchars($product['brochure_path']) ?>" style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+        <div class="text-center py-5 text-secondary">
+          <div class="spinner-border text-primary mb-2" role="status"></div>
+          <div class="small fw-semibold">Loading catalogue pages...</div>
+        </div>
+      </div>
+    </div>
+    <script src="js/pdfjs/pdf.min.js"></script>
+    <script src="js/pdf-vertical-reader.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const readerEl = document.getElementById("brochurePdfPageReader");
+        if (readerEl) {
+          window.renderVerticalPdfReader(readerEl, { maxPageWidth: 760, fallbackHeight: "85vh" });
+        }
+      });
+    </script>
+  <?php else: ?>
   <div class="sheet">
     <div class="sheet-header">
       <div>
@@ -195,5 +228,6 @@ $modelCode = trim(str_replace('Model:', '', $product['model_no']));
       <div><i class="bi bi-telephone me-1"></i> <?= htmlspecialchars($contactSection['phone_value']) ?> &nbsp;|&nbsp; <i class="bi bi-envelope me-1"></i> <?= htmlspecialchars($contactSection['email_value']) ?></div>
     </div>
   </div>
+  <?php endif; ?>
 </body>
 </html>

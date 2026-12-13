@@ -573,7 +573,7 @@ try {
         `copyright_link` VARCHAR(255) NOT NULL DEFAULT 'https://naturehygieneindia.co.in/',
         `privacy_label` VARCHAR(80) NOT NULL DEFAULT 'Privacy Policy',
         `privacy_text` TEXT NOT NULL,
-        `terms_label` VARCHAR(80) NOT NULL DEFAULT 'Warranty Terms',
+        `terms_label` VARCHAR(80) NOT NULL DEFAULT 'Terms & Conditions',
         `terms_text` TEXT NOT NULL,
         `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
@@ -597,8 +597,8 @@ try {
             '580/1, Link Road, Sahibabad Industrial Area, Site-IV, Ghaziabad, Uttar Pradesh - 201010',
             '© 2026 Nature Hygiene & Entrance Automations, All Rights Reserved.',
             'https://naturehygieneindia.co.in/',
-            'Privacy Policy', 'Privacy Policy: All customer and quotation request information is strictly confidential.',
-            'Warranty Terms', 'Terms: Standard commercial manufacturer warranty applies to all purchased hand dryer units.'
+            'Privacy Policy', "Privacy Policy: All customer and quotation request information is strictly confidential.\n\nGrievance Officer and Contact Us -\n\nIn accordance with applicable laws and regulations, the details of our Grievance Officer are provided below:\n\nGrievance Officer: Laxman Kumar\nCompany Name: Nature Hygiene & Entrance Automations\nEmail: sales@naturehygieneindia.com\nPhone: +91-8130817304\n\nComplaint Resolution Timeline: We acknowledge all complaints within 48 hours of receipt and make every effort to resolve them within 30 days from the date of receiving the complaint.\n\nIf you have any questions, concerns, or complaints regarding this Privacy Policy or the handling of your personal information, please contact us using the details mentioned above.\n\nWe are committed to addressing your concerns promptly and ensuring a transparent and secure experience.",
+            'Terms & Conditions', 'Terms: Standard commercial manufacturer warranty applies to all purchased hand dryer units.'
         ]);
     }
 

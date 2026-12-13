@@ -27,8 +27,8 @@ $footerSection = [
     'copyright_text' => '© 2026 Nature Hygiene & Entrance Automations, All Rights Reserved.',
     'copyright_link' => 'https://naturehygieneindia.co.in/',
     'privacy_label' => 'Privacy Policy',
-    'privacy_text' => 'Privacy Policy: All customer and quotation request information is strictly confidential.',
-    'terms_label' => 'Warranty Terms',
+    'privacy_text' => "Privacy Policy: All customer and quotation request information is strictly confidential.\n\nGrievance Officer and Contact Us -\n\nIn accordance with applicable laws and regulations, the details of our Grievance Officer are provided below:\n\nGrievance Officer: Laxman Kumar\nCompany Name: Nature Hygiene & Entrance Automations\nEmail: sales@naturehygieneindia.com\nPhone: +91-8130817304\n\nComplaint Resolution Timeline: We acknowledge all complaints within 48 hours of receipt and make every effort to resolve them within 30 days from the date of receiving the complaint.\n\nIf you have any questions, concerns, or complaints regarding this Privacy Policy or the handling of your personal information, please contact us using the details mentioned above.\n\nWe are committed to addressing your concerns promptly and ensuring a transparent and secure experience.",
+    'terms_label' => 'Terms & Conditions',
     'terms_text' => 'Terms: Standard commercial manufacturer warranty applies to all purchased hand dryer units.',
 ];
 $footerNavLinks = [
@@ -328,7 +328,7 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
             <div class="payment-options-strip">
               <span class="payment-options-label">Payment Options</span>
               <div class="payment-options-logos">
-                <a href="uploads/yes-bank-details.pdf" target="_blank" rel="noopener noreferrer" title="Click to open YES Bank Details PDF" style="display: inline-block; cursor: pointer;">
+                <a href="bank-details.php?from=<?= urlencode($product['slug']) ?>" target="_blank" rel="noopener noreferrer" title="Click to view YES Bank Details PDF" style="display: inline-block; cursor: pointer;">
                   <img src="images/payment-options-logos@2x.png" alt="Payment Options: VISA, MasterCard, Paytm, Net Banking" height="25">
                 </a>
               </div>
@@ -597,11 +597,9 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
           <a href="<?= htmlspecialchars($footerSection['copyright_link'] ?: '#') ?>" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
             <?= htmlspecialchars($footerSection['copyright_text']) ?>
           </a>
-          &nbsp;|&nbsp;
-          <a href="admin/login.php" class="text-secondary text-decoration-none" target="_blank" style="font-size: 0.8rem;"><i class="bi bi-shield-lock-fill"></i> Admin Panel</a>
         </p>
         <div class="d-flex gap-3 mt-2 mt-md-0">
-          <a href="#privacy" class="text-decoration-none" style="color: #94a3b8;" onclick="alert(<?= htmlspecialchars(json_encode($footerSection['privacy_text'], JSON_UNESCAPED_UNICODE)) ?>)"><?= htmlspecialchars($footerSection['privacy_label']) ?></a>
+          <a href="#privacy" class="text-decoration-none" style="color: #94a3b8;" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal"><?= htmlspecialchars($footerSection['privacy_label']) ?></a>
           <span style="color: #94a3b8;">|</span>
           <a href="#terms" class="text-decoration-none" style="color: #94a3b8;" onclick="alert(<?= htmlspecialchars(json_encode($footerSection['terms_text'], JSON_UNESCAPED_UNICODE)) ?>)"><?= htmlspecialchars($footerSection['terms_label']) ?></a>
         </div>
@@ -609,9 +607,30 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
     </div>
   </footer>
 
-  <!-- Brochure Preview & Download Modal -->
+  <!-- Privacy Policy & Grievance Officer Modal -->
+  <div class="modal fade" id="privacyPolicyModal" tabindex="-1" aria-labelledby="privacyPolicyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 14px; overflow: hidden;">
+        <div class="modal-header border-bottom px-4 py-3" style="background: #0b1d33; color: #ffffff;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-lock-fill text-info fs-5"></i>
+            <h5 class="modal-title fw-bold mb-0" id="privacyPolicyModalLabel"><?= htmlspecialchars($footerSection['privacy_label']) ?></h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-dark" style="line-height: 1.7; font-size: 0.95rem;">
+          <?= nl2br(htmlspecialchars($footerSection['privacy_text'])) ?>
+        </div>
+        <div class="modal-footer bg-light border-top px-4 py-2">
+          <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brochure Preview & Download Modal (Vertical One-by-One Portrait Pages) -->
   <div class="modal fade" id="brochurePreviewModal" tabindex="-1" aria-labelledby="brochurePreviewLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" style="max-width: 780px; width: 95%;">
       <div class="modal-content border-0 shadow-lg" style="border-radius: 14px; overflow: hidden;">
         <div class="modal-header bg-light border-bottom px-4 py-3">
           <div class="d-flex align-items-center gap-2">
@@ -623,15 +642,20 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
           <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
-        <div class="modal-body p-0 bg-light">
+        <div class="modal-body p-0" style="background: #e2e8f0;">
           <?php if ($hasUploadedBrochure && $isBrochureImage): ?>
-            <div class="p-4 text-center bg-light">
-              <img src="<?= htmlspecialchars($product['brochure_path']) ?>" alt="<?= htmlspecialchars($product['name']) ?> Brochure" class="img-fluid rounded shadow-sm" style="max-height: 72vh; object-fit: contain;">
+            <div class="p-4 text-center">
+              <img src="<?= htmlspecialchars($product['brochure_path']) ?>" alt="<?= htmlspecialchars($product['name']) ?> Brochure" class="img-fluid rounded shadow-sm" style="max-height: 78vh; object-fit: contain;">
             </div>
           <?php elseif ($hasUploadedBrochure): ?>
-            <iframe src="<?= htmlspecialchars($product['brochure_path']) ?>" style="width: 100%; height: 74vh; border: none; display: block;"></iframe>
+            <div id="pdfCatalogueReader" data-pdf-url="<?= htmlspecialchars($product['brochure_path']) ?>" style="padding: 20px 14px; min-height: 74vh; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+              <div id="pdfCatalogueLoader" class="text-center py-5 text-secondary">
+                <div class="spinner-border text-primary mb-2" role="status"></div>
+                <div class="small fw-semibold">Loading catalogue pages...</div>
+              </div>
+            </div>
           <?php else: ?>
-            <iframe id="brochurePreviewIframe" src="brochure.php?id=<?= urlencode($product['slug']) ?>&amp;embed=1" style="width: 100%; height: 74vh; border: none; display: block; background: #ffffff;"></iframe>
+            <iframe id="brochurePreviewIframe" src="brochure.php?id=<?= urlencode($product['slug']) ?>&amp;embed=1" style="width: 100%; height: 78vh; border: none; display: block; background: #ffffff;"></iframe>
           <?php endif; ?>
         </div>
 
@@ -643,7 +667,7 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
           <div class="d-flex gap-2">
             <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Close</button>
             <?php if ($hasUploadedBrochure): ?>
-              <a href="<?= htmlspecialchars($product['brochure_path']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+              <a href="brochure.php?id=<?= urlencode($product['slug']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill px-3">
                 <i class="bi bi-box-arrow-up-right me-1"></i> Open in New Tab
               </a>
               <a href="<?= htmlspecialchars($product['brochure_path']) ?>" download class="btn btn-primary-custom btn-sm px-4">
@@ -832,5 +856,21 @@ $waText = rawurlencode("Hello! I want pricing & details for {$product['name']} (
       });
     })();
   </script>
+
+  <?php if ($hasUploadedBrochure && !$isBrochureImage): ?>
+  <script src="js/pdfjs/pdf.min.js"></script>
+  <script src="js/pdf-vertical-reader.js"></script>
+  <script>
+    (function setupVerticalPdfReader() {
+      const modalEl = document.getElementById("brochurePreviewModal");
+      const readerEl = document.getElementById("pdfCatalogueReader");
+      if (!modalEl || !readerEl) return;
+
+      modalEl.addEventListener("shown.bs.modal", function () {
+        window.renderVerticalPdfReader(readerEl, { maxPageWidth: 680, fallbackHeight: "76vh" });
+      });
+    })();
+  </script>
+  <?php endif; ?>
 </body>
 </html>
